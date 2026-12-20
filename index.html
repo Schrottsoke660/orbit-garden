@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101523">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Orbit Garden – Sternenreise</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-orbit" viewBox="0 0 48 48"><circle cx="24" cy="24" r="13"/><ellipse cx="24" cy="24" rx="23" ry="8" transform="rotate(-35 24 24)"/><circle cx="37" cy="11" r="3" class="solid"/></symbol>
+    <symbol id="icon-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM15 9a5 5 0 0 1 0 6M18 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 7h10m4 0h2M4 17h2m4 0h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></symbol>
+  </svg>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Orbit Garden Startseite">
+        <span class="brand-icon"><svg><use href="#icon-orbit"/></svg></span>
+        <span>Orbit Garden<small>ARCADE</small></span>
+      </a>
+      <div class="top-actions">
+        <button class="tool" id="sound" type="button" aria-pressed="false"><svg><use href="#icon-sound"/></svg><span>Ton aus</span></button>
+        <button class="tool" id="settings" type="button" aria-label="Einstellungen"><svg><use href="#icon-settings"/></svg><span>Einstellungen</span></button>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div><p class="eyebrow"><span class="dot"></span> ARCADE · STERNENREISE</p><h1>Die Sternenreise</h1></div>
+        <p class="intro-copy">Sammle Sternenkerne und erreiche den letzten Sektor.</p>
+      </section>
+      <div class="layout">
+        <section class="game-column" aria-label="Spiel">
+          <div class="arena" id="arena">
+            <canvas id="board" width="900" height="520" aria-label="Spielfeld. Steuere das Schiff mit den Pfeiltasten, WASD oder durch Tippen auf das Feld."></canvas>
+            <div class="arena-hud"><span class="sector-tag" id="sector">SEKTOR 01 / 05</span><span class="clock-tag" id="clock">40 s</span></div>
+            <div class="screen" id="screen">
+              <div class="screen-card">
+                <p class="screen-kicker" id="kicker">BEREIT FÜR DEN START</p>
+                <h2 id="screen-title">Starte deine Reise</h2>
+                <p id="screen-text">Sammle leuchtende Sterne, weiche den Nebeln aus und hole dir den Schutzbonus.</p>
+                <button class="primary" id="action" type="button"><span>Spiel starten</span><svg><use href="#icon-arrow"/></svg></button>
+                <button class="secondary" id="reset" type="button" hidden>Neue Reise</button>
+              </div>
+            </div>
+          </div>
+          <div class="game-bar">
+            <div class="mode"><span class="dot"></span><span id="mode">Normal</span><span class="divider">/</span><span>5 Sektoren</span></div>
+            <button class="tool" id="pause" type="button" disabled><svg><use href="#icon-pause"/></svg><span>Pause</span></button>
+          </div>
+          <p class="controls-hint">Steuerung mit Pfeiltasten, WASD oder Klick auf das Spielfeld · P für Pause</p>
+        </section>
+        <aside class="sidebar" aria-label="Spielstand">
+          <section class="panel score-panel">
+            <p class="panel-label">PUNKTE</p>
+            <strong class="big-score" id="score">0</strong>
+            <div class="record"><svg><use href="#icon-star"/></svg><span>Rekord</span><strong id="best">0</strong></div>
+          </section>
+          <section class="panel">
+            <p class="panel-label">SEKTOR-FORTSCHRITT</p>
+            <div class="progress-label"><strong id="count">0 / 6</strong><span>Sterne</span></div>
+            <div class="meter" role="progressbar" id="progress" aria-label="Gesammelte Sterne" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i id="progress-fill"></i></div>
+            <div class="steps" id="steps" aria-label="Fünf Sektoren"></div>
+          </section>
+          <section class="panel status-panel">
+            <p class="panel-label">STATUS</p>
+            <div class="status-row"><span>Kombination</span><strong id="combo">×1</strong></div>
+            <div class="status-row"><span>Schutz</span><strong id="shield">Aus</strong></div>
+          </section>
+        </aside>
+      </div>
+      <details class="help">
+        <summary>Spielanleitung und Steuerung</summary>
+        <div class="help-grid">
+          <p><strong>Bewegen</strong> Pfeiltasten oder WASD halten. Mit Maus oder Finger ein Ziel auf dem Spielfeld wählen.</p>
+          <p><strong>Sammeln</strong> Sterne geben Punkte. Schnell aufeinanderfolgende Sterne erhöhen den Faktor bis ×3.</p>
+          <p><strong>Ausweichen</strong> Rosa Nebel kosten Zeit. Nach jeweils drei Sternen kann ein Schutzbonus erscheinen.</p>
+          <p><strong>Pausieren</strong> Leertaste oder P drücken. Mit Escape öffnest du die Pause. Der Spielstand pausiert auch beim Wechsel des Fensters.</p>
+        </div>
+      </details>
+      <p class="footnote">Offline spielbar · Rekorde werden auf diesem Gerät im Browser gespeichert. <a href="tests.html">Spieltests öffnen</a></p>
+    </main>
+  </div>
+  <dialog id="dialog">
+    <form method="dialog">
+      <div class="dialog-head"><h2>Einstellungen</h2><button class="close" id="close-settings" type="button" aria-label="Einstellungen schließen">×</button></div>
+      <label for="difficulty">Schwierigkeit</label>
+      <select id="difficulty"><option value="easy">Leicht</option><option value="normal">Normal</option><option value="hard">Schwer</option></select>
+      <p class="field-note">Gilt für die nächste Reise. Rekorde werden je Schwierigkeit gespeichert.</p>
+      <label class="check"><input type="checkbox" id="audio-setting"> Spieltöne aktivieren</label>
+      <label class="check"><input type="checkbox" id="motion-setting"> Bewegungseffekte reduzieren</label>
+      <button class="primary save" value="save" id="save">Speichern</button>
+    </form>
+  </dialog>
+  <div class="sr-only" id="announce" role="status" aria-live="polite"></div>
+</body>
+</html>
